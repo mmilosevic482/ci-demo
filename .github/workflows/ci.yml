@@ -1,4 +1,4 @@
-name: CI (.NET)
+name: CI Pipeline - Calculator projekat
 
 on:
   push:
@@ -7,11 +7,12 @@ on:
     branches: ["main"]
   workflow_dispatch:
 
-permissions: 
+permissions:
   contents: read
 
 jobs:
   build_and_test:
+    name: Build i testiranje Calculator projekta
     runs-on: ubuntu-latest
     steps:
      - name: Checkout
