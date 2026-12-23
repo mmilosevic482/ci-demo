@@ -12,6 +12,20 @@ permissions:
   contents: read
 
 jobs:
+  lint:
+    name: Formatting
+    runs-on: ubuntu-latest
+    steps: 
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '9.x'
+
+      - name: Check code formating
+        run: dotnet format --verify-no-changes
   build:
     name: Build Calculator projekta
     runs-on: ubuntu-latest
