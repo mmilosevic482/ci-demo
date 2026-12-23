@@ -32,6 +32,12 @@ public class CalculatorServiceTests
     {
         Assert.Throws<DivideByZeroException>(() =>
             _calculator.Divide(10, 0));
-       
+    }
+
+    [Fact]
+    public void Multiply_ReturnsCorrectProduct()
+    {
+        var result = _calculator.Multiply(3, 4);
+        Assert.Equal(12, result);
     }
 }
