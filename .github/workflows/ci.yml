@@ -1,3 +1,4 @@
+
 name: CI Pipeline - Calculator projekat
 
 on:
@@ -11,23 +12,39 @@ permissions:
   contents: read
 
 jobs:
-  build_and_test:
-    name: Build i testiranje Calculator projekta
+  build:
+    name: Build Calculator projekta
     runs-on: ubuntu-latest
     steps:
-     - name: Checkout
-       uses: actions/checkout@v6
+      - name: Checkout
+        uses: actions/checkout@v6
 
-     - name: Setup .NET
-       uses: actions/setup-dotnet@v6
-       with:
-         dotnet-version: '8.x'
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '9.x'
 
-     - name: Restore
-       run: dotnet restore
+      - name: Restore
+        run: dotnet restore
 
-     - name: Build
-       run: dotnet build --no-restore
+      - name: Build
+        run: dotnet build --no-restore
 
-     - name: Test
-       run: dotnet test --no-build
+  test:
+    name: Test Calculator projekta
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '9.x'
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Test
+        run: dotnet test
