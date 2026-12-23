@@ -10,7 +10,7 @@ public class CalculatorServiceTests
     public void Add_ReturnsCorrectSum()
     {
         var result = _calculator.Add(2, 3);
-        Assert.Equal(10, result);
+        Assert.Equal(5, result);
     }
 
     [Fact]
